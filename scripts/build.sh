@@ -15,9 +15,9 @@ MODE="${1:-release}"
 
 echo "▸ building client bundle (wasm)"
 if [ "$MODE" = "dev" ]; then
-  trunk build --features hydrate
+  trunk build
 else
-  trunk build --release --features hydrate -M
+  trunk build --release -M
 fi
 rm -f build/pkg/index.html
 
