@@ -3,34 +3,22 @@
 #
 #   ./scripts/build.sh          # optimised build (what CI runs)
 #   ./scripts/build.sh dev      # fast build for local iteration
-#
-# The client bundle is produced by trunk, every page is prerendered by the
-# `ssg` binary, then assets are copied into place.
 set -euo pipefail
-# Git Bash on Windows rewrites arguments that look like paths ("/pkg/app.js").
-export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")/.."
 
 MODE="${1:-release}"
 
-echo "▸ building client bundle (wasm)"
+echo "▸ building site (wasm + css + tool pages)"
 if [ "$MODE" = "dev" ]; then
-  trunk build
+  trunk build --locked
 else
-  trunk build --release -M
+  trunk build --release --locked
 fi
-rm -f build/pkg/index.html
 
-echo "▸ assembling dist"
-mkdir -p dist/pkg
-cp -r build/pkg/. dist/pkg/
-rm -f dist/pkg/index.html
-mkdir -p dist/assets
-cp -r assets/. dist/assets/
-cp assets/favicon.svg dist/favicon.svg
-cp assets/favicon.ico dist/favicon.ico
+test -f dist/index.html
+test -f dist/.nojekyll
+test -n "$(find dist/tools -name index.html -print -quit)"
 
-# Report payload sizes so regressions are visible in CI logs.
 echo "▸ payload"
-du -h dist/pkg/*.wasm dist/pkg/*.js dist/assets/css/style.css 2>/dev/null | sed 's/^/   /'
+du -h dist/*.wasm dist/*.js dist/*.css 2>/dev/null | sed 's/^/   /' || true
 echo "▸ done: $(find dist -name 'index.html' | wc -l) pages"
