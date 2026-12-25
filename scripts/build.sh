@@ -21,9 +21,6 @@ else
 fi
 rm -f build/pkg/index.html
 
-echo "▸ prerendering pages"
-cargo run --quiet --features ssr --bin ssg -- dist /pkg/apich-site.js /assets/css/style.css
-
 echo "▸ assembling dist"
 mkdir -p dist/pkg
 cp -r build/pkg/. dist/pkg/
