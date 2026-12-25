@@ -1,0 +1,7 @@
+# Directory artwork
+
+The [lookout illustration](../public/lookout.webp) was generated with the built-in image generation tool and encoded as WebP for the site.
+
+## Generation prompt
+
+> Create a wide panoramic pixel art landscape background asset, 3:1 aspect ratio, full bleed. A beautiful retro 16-bit pixel-art wilderness at twilight, like a handcrafted indie game environment, rich atmosphere with bold simplified shapes. Crisp, clearly visible square pixel steps and clusters, limited palette, flat layers of color. Right side: a tall silhouetted wooden fire lookout tower with warm glowing windows and a slender antenna on a rocky pine covered ridge, at x=78%, with large silhouetted pines framing right edge. A large round luminous pale apricot sun setting at x=57% and y=52% behind layered indigo, violet and deep midnight blue mountains, a vivid narrow band of coral orange sunset at horizon, thin long broken bright peach horizontal pixel clouds, tiny gold stars and glints in an inky navy twilight sky above. A winding river reflecting the orange sunset in the valley. Midground and foreground dark blue and almost black pixel pine silhouettes. Let the landscape get very dark towards left third to fade seamlessly into near black midnight blue on left edge. Keep focal elements including roof of tower within MIDDLE 70% vertically as top and bottom may be cropped. Cohesive stylish pixel illustration for developer site. No text, no typography, no characters, no UI, no border, no gradient blur or photographic details.

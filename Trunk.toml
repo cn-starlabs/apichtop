@@ -1,0 +1,21 @@
+[build]
+target = "index.html"
+dist = "dist"
+# Keep assets relative to the document base for both project and domain deployments.
+public_url = "./"
+filehash = true
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 3000
+serve_base = "/"
+# Match production during development. Every valid URL has its own entry page.
+no_spa = true
+
+[tools]
+tailwindcss = "4.2.0"
+
+[[hooks]]
+stage = "post_build"
+command = "sh"
+command_arguments = ["-ec", 'mkdir -p target && rustc --edition 2024 scripts/pages.rs -o target/pages && target/pages']

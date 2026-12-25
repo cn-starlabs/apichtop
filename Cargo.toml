@@ -1,0 +1,47 @@
+[package]
+name = "apich-tools"
+version = "0.2.0"
+edition = "2024"
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+leptos_meta = { version = "0.8" }
+leptos_router = { version = "0.8" }
+console_log = "1"
+log = "0.4"
+console_error_panic_hook = "0.1"
+
+# Tools dependencies
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1.4"
+similar = { version = "2.7", default-features = false, features = ["text"] }
+base64 = "0.22"
+web-sys = { version = "0.3", features = ["Navigator", "Clipboard", "Window", "HtmlInputElement", "Storage", "Url", "Document", "KeyboardEvent"] }
+wasm-bindgen-futures = "0.4"
+wasm-bindgen = "0.2"
+getrandom = { version = "0.3", features = ["wasm_js"] }
+uuid = { version = "1", features = ["v4", "v7", "js"] }
+regex = "1"
+chrono = { version = "0.4", features = ["wasmbind"] }
+sha2 = "0.10"
+sha1 = "0.10"
+hmac = "0.12"
+md5 = "0.7"
+qrcodegen = "1.8"
+ipnet = "2.9"
+chrono-tz = "0.10.4"
+gloo-net = { version = "0.6", default-features = false, features = ["http"] }
+
+
+[dev-dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-test = "0.3"
+web-sys = { version = "0.3", features = ["Document", "Window"] }
+
+
+[profile.release]
+opt-level = 'z'
+lto = true
+codegen-units = 1
+panic = "abort"
