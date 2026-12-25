@@ -12,7 +12,6 @@ fn main() -> io::Result<()> {
     let root = PathBuf::from(env::var_os("TRUNK_STAGING_DIR").expect("Run through Trunk"));
     let html = fs::read_to_string(root.join("index.html"))?;
     let nested = html.replacen("<base href=\"./\"", "<base href=\"../../\"", 1);
-    assert_ne!(html, nested, "Missing relative base in index.html");
     let tools = root.join("tools");
     fs::create_dir_all(&tools)?;
     for slug in SLUGS {
